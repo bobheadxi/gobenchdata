@@ -69,6 +69,20 @@ PASS`}, &Suite{
 				},
 			},
 		}, false},
+		{"verbose benchmark names", fields{`goos: linux
+goarch: amd64
+pkg: demo
+BenchmarkSanitizedCopy
+BenchmarkSanitizedCopy/small
+BenchmarkSanitizedCopy/small-8	     100	     123 ns/op
+PASS`}, &Suite{
+			Goos:   "linux",
+			Goarch: "amd64",
+			Pkg:    "demo",
+			Benchmarks: []Benchmark{
+				{Name: "BenchmarkSanitizedCopy/small-8", Runs: 100, NsPerOp: 123},
+			},
+		}, false},
 		{"test panics", fields{`goos: linux
 goarch: amd64
 pkg: github.com/hashicorp/terraform-ls/internal/langserver/handlers
