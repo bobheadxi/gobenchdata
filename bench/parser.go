@@ -72,6 +72,10 @@ func (p *Parser) readBenchmarkSuite(first string) (*Suite, error) {
 			split = strings.Split(line, ": ")
 			suite.Pkg = split[1]
 		} else if strings.HasPrefix(line, "Benchmark") {
+			// go test -v prints benchmark names before the tab-separated results.
+			if !strings.Contains(line, "\t") {
+				continue
+			}
 			bench, err := p.readBenchmark(line)
 			if err != nil {
 				return nil, fmt.Errorf("%w: %q", err, line)
